@@ -6,14 +6,13 @@
 
 **The operating system for every school.** An AI-powered **school ERP** for K-12 in one Node.js app: admissions, attendance, gradebook, IEP & 504, tuition, parent portal and state compliance reporting.
 
-Praxis is an open-source **school management system (SMS)** and **student information system (SIS)** with five explainable **AI in education** features: an **AI lesson plan generator**, **at-risk student prediction** (an early warning system), a guardrailed **AI tutor for students**, rubric-based **AI auto-grading** and natural-language **school analytics**. It runs with **zero dependencies** and needs no API key. **Claude (Anthropic)** is optional.
+Praxis is an open-source **school management system (SMS)** and **student information system (SIS)** with five explainable **AI in education** features: an **AI lesson plan generator**, **at-risk student prediction** (an early warning system), a guardrailed **AI tutor for students**, rubric-based **AI auto-grading** and natural-language **school analytics**. It runs with **zero dependencies** and needs no API key.
 
 [![Node.js ≥20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-2563eb)](package.json)
 [![Tests: 29 passing](https://img.shields.io/badge/tests-29%20passing-0f9d58)](tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4)](#contributing)
-[![Claude AI](https://img.shields.io/badge/AI-Claude%20(optional)-d97757)](#ai-with-claude-optional)
 
 [Quick start](#quick-start) · [Features](#features) · [AI features](#ai-features-for-schools) · [Screenshots](#screenshots) · [Demo](#5-minute-guided-demo) · [REST API](#rest-api) · [FAQ](#faq) · [Product page](https://sdlccorp.com/products/praxis-ai/)
 
@@ -33,7 +32,6 @@ Praxis is an open-source **school management system (SMS)** and **student inform
 - [Screenshots](#screenshots)
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
-- [AI with Claude (optional)](#ai-with-claude-optional)
 - [Demo personas and role-based access](#demo-personas-and-role-based-access)
 - [5-minute guided demo](#5-minute-guided-demo)
 - [Who is it for?](#who-is-it-for)
@@ -60,7 +58,7 @@ It is also easy to run, inspect and extend:
 
 - **Zero runtime dependencies.** No database, build step or `npm install`. Just `npm start`.
 - **Explainable AI.** Risk scores are sums of named factors, auto-grades cite the words that earned each point, and analytics show how the question was interpreted.
-- **Safe generative AI.** The AI tutor's guardrails run in code, before and after any model call. The model never computes your numbers.
+- **Safe AI.** The AI tutor's academic-integrity guardrails run in code, and every number comes straight from your records.
 - **Privacy by design.** FERPA-style data scoping, role-based access control and an access log of every student-record view.
 
 ## Features
@@ -107,11 +105,11 @@ It is also easy to run, inspect and extend:
 
 ## AI features for schools
 
-Praxis ships the five "AI families" from the [product page](https://sdlccorp.com/products/praxis-ai/). Each works **offline with a transparent local engine**, and **Claude** can be switched on.
+Praxis ships the five "AI families" from the [product page](https://sdlccorp.com/products/praxis-ai/). Each works **offline with a transparent local engine**.
 
 | AI feature | What it does | How it stays trustworthy |
 |---|---|---|
-| **AI lesson plan generator** | Builds standards-aligned lesson plans (**Common Core, NGSS, C3**) from grade, subject and topic: objectives, timed agenda, differentiation, exit tickets | Adapts to the class's real IEP/504 accommodations and English learners; Claude output is schema-validated |
+| **AI lesson plan generator** | Builds standards-aligned lesson plans (**Common Core, NGSS, C3**) from grade, subject and topic: objectives, timed agenda, differentiation, exit tickets | Adapts to the class's real IEP/504 accommodations and English learners |
 | **At-risk student prediction** | Weekly **early warning system** from attendance, grade trends, missing work and behavior | The score is the sum of named factors with evidence; flags show week-over-week change and suggested interventions |
 | **AI tutor for students** | Explains concepts with worked examples and practice questions | Limited to enrolled courses, **refuses to give answers to graded work**, logs every chat for teachers, discards replies that leak answers |
 | **AI auto-grading** | Rubric-based grading of short answers and essays | Every point cites its evidence, low-confidence results are flagged, and **teachers approve or override** before anything reaches the gradebook |
@@ -158,18 +156,6 @@ Requires **Node.js 20+**. No database or install step. Data persists to `data/db
 | `PORT` | `3000` | HTTP port |
 | `PRAXIS_DATA` | `data/db.json` | Persistence file |
 | `PRAXIS_API_KEY` | *(unset)* | If set, write requests need `X-API-Key` |
-| `ANTHROPIC_API_KEY` | *(unset)* | Enables Claude (after `npm install`) |
-| `PRAXIS_MODEL` | `claude-opus-5-5` | Claude model id |
-| `PRAXIS_LLM` | *(unset)* | `off` forces the local engines |
-
-## AI with Claude (optional)
-
-```bash
-npm install                      # installs the optional @anthropic-ai/sdk
-ANTHROPIC_API_KEY=sk-ant-... npm start
-```
-
-With a key, Claude writes lesson plans (validated against the plan schema), tutor replies (grounded on the curriculum knowledge base; discarded if they leak a graded answer) and interprets unusual analytics questions (validated against an allow-list). Any failure falls back to the local engine. The top bar shows which engine is active.
 
 ## Demo personas and role-based access
 
@@ -241,13 +227,12 @@ src/
   seed.js            Deterministic demo school network
   content.js         Standards library (Common Core, NGSS, C3), tutor knowledge base, rubrics
   reports.js         Compliance reports → JSON / HTML / CSV
-  llm.js             Optional Claude client with local fallback
   ai/                lesson.js · risk.js · grader.js · tutor.js · insights.js
 public/              Vanilla JavaScript SPA, SVG charts (no framework, no build)
 tests/               node:test suites
 ```
 
-**Design principles:** explainability first; the language model never owns the numbers; guardrails live outside the model; the demo data is always relative to today.
+**Design principles:** explainability first; every number is computed from records; guardrails live in code; the demo data is always relative to today.
 
 ## Testing
 
@@ -289,8 +274,8 @@ Praxis grades against a rubric, shows the evidence for every point, flags low-co
 **Is student data protected?**
 The MVP demonstrates FERPA-style scoping (staff see only students they serve), role-based permissions, restricted exports and an access log. The data is entirely fictional.
 
-**Do I need an OpenAI or Anthropic API key?**
-No. All features work offline. An Anthropic key optionally enables Claude.
+**Do I need an AI API key?**
+No. Every AI feature runs offline on built-in, explainable engines.
 
 **What tech stack does it use?**
 Node.js 20+, vanilla JavaScript and SVG, with no frameworks, database or build tools.
@@ -303,4 +288,4 @@ Issues and pull requests are welcome. Ideas: period attendance and scheduling, m
 
 [MIT](LICENSE) © SDLC Corp. Learn more about the full product at **[sdlccorp.com/products/praxis-ai](https://sdlccorp.com/products/praxis-ai/)**.
 
-<sub>Keywords: school management system, student information system, SIS, school ERP, K-12 software, AI in education, AI lesson planner, AI tutor, AI grading, auto-grading, early warning system, at-risk students, attendance management, gradebook, IEP software, 504 plan, parent portal, admissions software, tuition management, FERPA, edtech, Node.js, Claude, Anthropic.</sub>
+<sub>Keywords: school management system, student information system, SIS, school ERP, K-12 software, AI in education, AI lesson planner, AI tutor, AI grading, auto-grading, early warning system, at-risk students, attendance management, gradebook, IEP software, 504 plan, parent portal, admissions software, tuition management, FERPA, edtech, Node.js.</sub>
