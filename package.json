@@ -1,0 +1,23 @@
+{
+  "name": "praxis-ai-mvp",
+  "version": "0.1.0",
+  "description": "Praxis AI MVP by SDLC Corp: an education management platform (the operating system for every school) with students, attendance, gradebook, IEP & 504, admissions, tuition, parent portal, compliance reports and five AI families: lesson planner, at-risk prediction, AI tutor, auto-grading and Ask your institution.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "reset": "node -e \"require('fs').rmSync('data/db.json',{force:true})\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.8.0"
+  },
+  "keywords": ["school-management-system", "student-information-system", "sis", "lms", "edtech", "gradebook", "attendance", "at-risk-prediction", "ai-tutor", "auto-grading", "lesson-planner", "ferpa", "sdlc-corp", "praxis"],
+  "author": "SDLC Corp (https://sdlccorp.com)",
+  "homepage": "https://sdlccorp.com/products/praxis-ai/",
+  "license": "MIT"
+}

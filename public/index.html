@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Praxis: The operating system for every school (MVP)</title>
+  <meta name="description" content="Praxis by SDLC Corp: an education management platform for students, attendance, gradebook, IEP & 504, admissions, tuition, parent portal and compliance, with an AI lesson planner, at-risk prediction, AI tutor, auto-grading and Ask your institution." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <nav class="side" aria-label="Main">
+      <div class="brand"><img src="/favicon.svg" width="30" height="30" alt="" /><div>Praxis<small id="brandSub">Education OS · SDLC Corp</small></div></div>
+      <div id="navLinks"></div>
+      <div class="side-foot" id="sideFoot"></div>
+    </nav>
+    <div class="main-wrap">
+      <header class="topbar">
+        <form id="searchForm" class="search" role="search"><input id="searchInput" type="search" placeholder="Find a student by name or ID" aria-label="Search students" /></form>
+        <div class="row">
+          <a id="quotaPill" class="quota-pill" href="#/settings" title="AI quota this month"></a>
+          <span id="aiBadge" class="ai-badge" title="AI engine"></span>
+          <label class="user-switch">Viewing as
+            <select id="userSelect" aria-label="Switch user (role-based access demo)"></select>
+          </label>
+        </div>
+      </header>
+      <main>
+        <div id="view" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+  <div id="drawer" class="drawer" hidden><div class="drawer-panel" role="dialog" aria-modal="true"><button class="drawer-close" aria-label="Close">✕</button><div id="drawerBody"></div></div></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
